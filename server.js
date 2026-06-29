@@ -26,8 +26,8 @@ app.post('/api/auth/register', async (req, res) => {
     const hash = await bcrypt.hash(password, 10);
     const user = { id: users.length + 1, name, email, password: hash };
     users.push(user);
-    const token = jwt.sign({ id: user.id, email }, SECRET, { expiresIn: '30d' });
-    res.json({ token, user: { id: user.id, name, email } });
+    const token = jwt.sign({ id: user.id.toString(), email }, SECRET, { expiresIn: '30d' });
+    res.json({ token, user: { id: user.id.toString(), name, email } });
   } catch (e) { res.status(500).json({ message: e.message }); }
 });
 
@@ -38,8 +38,8 @@ app.post('/api/auth/login', async (req, res) => {
     if (!user) return res.status(400).json({ message: 'User not found' });
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) return res.status(400).json({ message: 'Wrong password' });
-    const token = jwt.sign({ id: user.id, email }, SECRET, { expiresIn: '30d' });
-    res.json({ token, user: { id: user.id, name: user.name, email } });
+    const token = jwt.sign({ id: user.id.toString(), email }, SECRET, { expiresIn: '30d' });
+    res.json({ token, user: { id: user.id.toString(), name: user.name, email } });
   } catch (e) { res.status(500).json({ message: e.message }); }
 });
 
